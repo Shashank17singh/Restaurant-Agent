@@ -131,8 +131,10 @@ if "status" not in st.session_state:
 if "final_result" not in st.session_state:
     st.session_state.final_result = None
 
-status_class = "status-done" if st.session_state.status == "done" else (
-    "status-failed" if st.session_state.status == "failed" else "status-new"
+status_class = (
+    "status-done"
+    if st.session_state.status == "done"
+    else ("status-failed" if st.session_state.status == "failed" else "status-new")
 )
 
 with st.sidebar:
