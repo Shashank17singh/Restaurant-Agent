@@ -1,6 +1,7 @@
-import streamlit as st
-import requests
 import uuid
+
+import requests
+import streamlit as st
 
 # --- CONFIGURATION ---
 # Use the live API url (or allow overriding via sidebar)

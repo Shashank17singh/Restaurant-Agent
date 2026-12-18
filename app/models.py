@@ -1,5 +1,7 @@
-from typing import Literal, Optional
+from typing import Literal
+
 from pydantic import BaseModel, Field
+
 
 class OrderIntent(BaseModel):
     """What the LLM extracts from a user message."""
@@ -10,8 +12,8 @@ class OrderIntent(BaseModel):
             "unrelated: message has nothing to do with ordering food."
         )
     )
-    dish_name: Optional[str] = Field(default=None, description="Dish name, lowercase, singular")
-    quantity: Optional[int] = Field(default=None, description="Quantity requested (default 1 if omitted)")
+    dish_name: str | None = Field(default=None, description="Dish name, lowercase, singular")
+    quantity: int | None = Field(default=None, description="Quantity requested (default 1 if omitted)")
 
 class ChatRequest(BaseModel):
     """Payload for the chat endpoint."""

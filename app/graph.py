@@ -8,7 +8,7 @@ from langchain_groq import ChatGroq
 from langgraph.graph import END, START, StateGraph
 from langgraph.graph.message import add_messages
 
-from app.config import settings, logger
+from app.config import logger, settings
 from app.models import OrderIntent
 
 # Initialize the LLM based on settings

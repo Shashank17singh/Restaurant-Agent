@@ -1,10 +1,10 @@
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from langchain_core.messages import AIMessage, HumanMessage
 from langgraph.checkpoint.memory import MemorySaver
 
-from app.models import ChatRequest, ChatResponse
 from app.graph import builder, initial_state
+from app.models import ChatRequest, ChatResponse
 
 app = FastAPI(title="Restaurant Agent API", version="1.0.0")
 
@@ -52,21 +52,18 @@ async def chat_endpoint(request: ChatRequest):
     status = ""
     seen_messages = len(compiled_graph.get_state(config).values.get("messages", [])) - 1
 
-    try:
-        # Stream the graph execution until it interrupts or ends
-        for final in compiled_graph.stream(None, config=config, stream_mode="values"):
-            # Check for new messages
-            messages = final.get("messages", [])
-            for m in messages[seen_messages:]:
-                if isinstance(m, AIMessage):
-                    ai_responses.append(m.content.replace("\u202f", " "))
-            seen_messages = len(messages)
-            
-            final_result = final.get("final_result")
-            status = final.get("status", "")
+    # Stream the graph execution until it interrupts or ends
+    for final in compiled_graph.stream(None, config=config, stream_mode="values"):
+        # Check for new messages
+        messages = final.get("messages", [])
+        for m in messages[seen_messages:]:
+            if isinstance(m, AIMessage):
+                ai_responses.append(m.content.replace("\u202f", " "))
+        seen_messages = len(messages)
 
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+        final_result = final.get("final_result")
+        status = final.get("status", "")
+
 
     return ChatResponse(
         responses=ai_responses,
