@@ -1,11 +1,37 @@
+from importlib import import_module
+
+import pytest
+from langchain_core.messages import HumanMessage
 from langchain_core.runnables import RunnableConfig
 
-from app.graph import builder, initial_state
+from app.models import OrderIntent
 
-# Compile graph for testing without checkpointer (tests run in one go)
-graph = builder.compile()
+
+@pytest.fixture(autouse=True)
+def offline_graph(monkeypatch):
+    monkeypatch.setenv("GROQ_API_KEY", "test-key")
+    module = import_module("app.graph")
+    orders = {
+        "I want 5 burgers": ("burger", 5),
+        "no, give me 2 pasta instead": ("pasta", 2),
+        "2 pizzas": ("pizza", 2),
+        "5 burgers": ("burger", 5),
+        "no, give me 1 dosa": ("dosa", 1),
+    }
+
+    def extract_order(state):
+        message = next(msg.content for msg in reversed(state["messages"]) if isinstance(msg, HumanMessage))
+        if message not in orders:
+            return OrderIntent(intent="unrelated")
+        dish, quantity = orders[message]
+        return OrderIntent(intent="new_order", dish_name=dish, quantity=quantity)
+
+    monkeypatch.setattr(module, "extract_order", extract_order)
+    monkeypatch.setattr(module, "say", lambda instruction, _state: instruction)
 
 def run_simulation(user_inputs: list[str], cook_outcomes: list[bool] | None = None, serve_outcomes: list[bool] | None = None):
+    module = import_module("app.graph")
+    graph = module.builder.compile()
     inputs = list(user_inputs)
 
     def fake_input(prompt: str) -> str:
@@ -21,7 +47,7 @@ def run_simulation(user_inputs: list[str], cook_outcomes: list[bool] | None = No
     }
     
     final_state = None
-    for final in graph.stream(initial_state(), config=config, stream_mode="values"):
+    for final in graph.stream(module.initial_state(), config=config, stream_mode="values"):
         final_state = final
 
     return final_state
