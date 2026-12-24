@@ -8,6 +8,12 @@ A multi-turn AI restaurant ordering system built with LangGraph and FastAPI.
 
 ---
 
+## Verified scope and validation
+
+- **Functional / data scope:** The [LangGraph flow](app/graph.py) defines **5 explicit workflow nodes** for user input, LLM, order confirmation, cooking and serving.
+- **Automated validation:** 10 pytest tests passed; 3 were skipped ([GitHub Actions run, 2026-12-18](https://github.com/Shashank17singh/Restaurant-Agent/actions/runs/50376145302), commit `b64d983`). No measured statement or branch coverage percentage was verified.
+- **Measurement limits:** This is an ordering simulation. No live restaurant volume, measured completion rate, or request-latency benchmark was verified.
+
 ## Overview
 
 Restaurant Agent is an autonomous conversational ordering agent powered by LangGraph state machines and Groq LLM inference. It manages complex, multi-turn dialogues, extracts customer menu requests into structured Pydantic schemas, verifies dish availability against real-time inventory, and simulates kitchen pipeline lifecycles (order confirmation, cooking, and delivery) with integrated fault tolerance and customer confirmation loops.
