@@ -1,6 +1,20 @@
-# Restaurant Agent
+<div align="center">
 
-A multi-turn AI restaurant ordering system built with LangGraph and FastAPI.
+# Restaurant Agent - Multi-Turn AI Ordering System
+
+**A multi-turn AI restaurant ordering state machine built with LangGraph, Groq LLM inference, Pydantic inventory checks, and FastAPI**
+
+![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![LangGraph](https://img.shields.io/badge/LangGraph-State%20Machine-1C3C3C?style=for-the-badge&logo=langchain&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-Backend%20API-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+![Groq](https://img.shields.io/badge/Groq-LLM%20Brain-F55036?style=for-the-badge&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-Chat%20UI-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
+
+</div>
+
+---
+
+![Restaurant Agent System Architecture](Restaurant-Agent.jpg)
 
 > **Live Deployments:**
 > * **Interactive API Documentation:** [restaurant-agent-oarq.onrender.com/docs](https://restaurant-agent-oarq.onrender.com/docs)
