@@ -15,6 +15,11 @@ st.set_page_config(page_title="Restaurant Order Console", layout="centered")
 
 CUSTOM_CSS = """
 <style>
+[data-testid="stMainBlockContainer"] { padding-top: 3.75rem; padding-bottom: 1rem; }
+[data-testid="stMainBlockContainer"] h1 { padding-top: 0.5rem; }
+[data-testid="stSidebarHeader"] { position: absolute; right: 0; z-index: 1; }
+[data-testid="stSidebarUserContent"] { padding-bottom: 1rem; }
+[data-testid="stSidebarUserContent"] :is(h1, h2, h3) { padding-right: 2.5rem; }
 /* Hallmark & UI/UX Pro Max Design System · Modern Dining Console
  * Theme: Deep Slate Neutral (#0d1117) with Warm Terracotta Accent (#e05638)
  */
